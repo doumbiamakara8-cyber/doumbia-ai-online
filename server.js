@@ -44,7 +44,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.get("*", (_req, res) => res.sendFile(path.join(here, "public", "index.html")));
+app.use((_req, res) => res.sendFile(path.join(here, "public", "index.html")));
 
 const port = Number(process.env.PORT || 3000);
 app.listen(port, () => console.log(`DOUMBIA AI prêt sur http://localhost:${port}`));
