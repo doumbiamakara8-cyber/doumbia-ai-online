@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>DOUMBIA AI — L'intelligence sans frontières</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#191919;--gold:#d9ad50;--gold2:#f3d58b;--muted:#9b9b9b;--line:#302719}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#2a2111 0,transparent 35%),var(--bg);color:#f5f1e8;font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,textarea,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+aside{background:#0d0d0d;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;padding:6px 4px}.mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:23px;box-shadow:0 0 22px #d9ad5020}
+.brand strong{display:block;letter-spacing:2px;color:var(--gold2);font-size:16px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.8px}
+.new{border:1px solid var(--line);background:linear-gradient(110deg,#2b2110,#17130c);color:var(--gold2);border-radius:12px;padding:13px;text-align:left}
+.side-label{color:#777;font-size:10px;letter-spacing:1.7px;text-transform:uppercase;margin:8px 4px 0}
+.history{display:flex;flex-direction:column;gap:6px;overflow:auto}.history button{background:transparent;color:#bbb;border:0;text-align:left;padding:10px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history button:hover{background:#1b1b1b;color:white}
+.profile{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;color:#aaa;font-size:12px;line-height:1.6}
+main{display:flex;flex-direction:column;min-height:100vh;min-width:0}.top{height:72px;border-bottom:1px solid #282218;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.status{font-size:12px;color:#aaa}.dot{display:inline-block;width:7px;height:7px;background:#c49b43;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #d9ad50}
+select{background:#151515;color:#eee;border:1px solid #393024;border-radius:9px;padding:9px 12px;outline:none}
+.content{width:min(900px,100%);margin:0 auto;padding:44px 26px 28px;display:flex;flex-direction:column;flex:1}
+.hero{text-align:center;margin:22px auto 34px}.crown{font-size:30px;color:var(--gold)}h1{font-size:clamp(32px,6vw,54px);letter-spacing:5px;margin:8px 0;color:var(--gold2);text-shadow:0 0 35px #d9ad5030}.tag{color:#aaa;letter-spacing:1px}.intro{max-width:570px;margin:14px auto;color:#b8b2a6;line-height:1.7}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0 28px}.tile{background:linear-gradient(145deg,#171717,#101010);border:1px solid #332a1d;border-radius:14px;padding:15px;color:#ddd;text-align:left;min-height:85px}.tile b{display:block;color:var(--gold2);margin-bottom:7px}.tile span{font-size:12px;color:#999}
+.chat{display:flex;flex-direction:column;gap:16px;padding:10px 0 22px}.msg{max-width:85%;padding:15px 17px;border-radius:16px;line-height:1.65;white-space:pre-wrap}.bot{background:#171717;border:1px solid #302719;align-self:flex-start}.user{background:#342816;border:1px solid #775c2b;align-self:flex-end}
+.composer{position:sticky;bottom:0;background:linear-gradient(transparent,#090909 18%);padding:16px 0 8px}.composebox{border:1px solid #594629;background:#111;border-radius:17px;padding:12px;box-shadow:0 12px 40px #0008}.composebox textarea{width:100%;resize:vertical;min-height:55px;max-height:180px;background:transparent;color:#fff;border:0;outline:0;padding:7px}.tools{display:flex;align-items:center;gap:8px;justify-content:space-between}.tools-left{display:flex;gap:8px;align-items:center}.tool{background:#1d1d1d;border:1px solid #393024;color:#c9b88f;border-radius:9px;padding:9px 11px;font-size:12px}.send{background:linear-gradient(120deg,#e5c16d,#a87928);color:#16110a;border:0;border-radius:10px;padding:10px 19px;font-weight:700}.hint{text-align:center;color:#666;font-size:11px;margin:12px 0 0}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{display:none}.top{height:60px;padding:0 16px}.content{padding:28px 15px 18px}.hero{margin-top:18px}.tiles{grid-template-columns:repeat(2,1fr)}.msg{max-width:94%}.status{font-size:11px}}
+</style></head>
+<body><div class="shell">
+<aside><div class="brand"><div class="mark">✦</div><div><strong>DOUMBIA AI</strong><small>BY MAKARA DOUMBIA</small></div></div>
+<button class="new" id="newChat">＋ Nouvelle conversation</button><div class="side-label">Historique récent</div><div class="history" id="history"></div>
+<div class="profile">✦ <b style="color:#e5c16d">DOUMBIA AI</b><br>L'intelligence sans frontières.<br><span style="color:#666">Version de démonstration</span></div></aside>
+<main><header class="top"><div class="status"><span class="dot"></span><span id="state">Prêt à vous aider</span></div><select id="language" aria-label="Langue"><option>Français</option><option>Bambara</option><option>Wolof</option><option>English</option></select></header>
+<section class="content"><div class="hero" id="hero"><div class="crown">♛</div><h1>DOUMBIA AI</h1><div class="tag">L'INTELLIGENCE SANS FRONTIÈRES</div><p class="intro">Bonjour ! Je suis DOUMBIA AI, votre assistant intelligent. Posez une question, créez une chanson ou demandez une traduction.</p></div>
+<div class="tiles" id="tiles"><button class="tile" data-prompt="Écris une chanson Afrobeats professionnelle en français et bambara."><b>♫ Créer une chanson</b><span>Afrobeats · Amapiano · Rap</span></button><button class="tile" data-prompt="Traduis cette phrase en français, bambara et wolof : "><b>⇄ Traduction</b><span>Plusieurs langues</span></button><button class="tile" data-prompt="Explique-moi ce sujet simplement : "><b>✧ Apprendre</b><span>Des réponses claires</span></button><button class="tile" data-prompt="Aide-moi à écrire un texte professionnel sur : "><b>✎ Rédaction</b><span>Messages et idées</span></button><button class="tile" data-prompt="Donne-moi des idées créatives pour une image sur : "><b>▧ Idées d'image</b><span>Préparer un prompt visuel</span></button><button class="tile" data-prompt="Aide-moi à pratiquer le wolof avec une leçon simple."><b>◎ Langues</b><span>Français · Bambara · Wolof</span></button></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="composer"><div class="composebox"><textarea id="message" placeholder="Écris ton message à DOUMBIA AI..." rows="2"></textarea><div class="tools"><div class="tools-left"><button class="tool" id="voice" title="Dicter">🎙 Parler</button><button class="tool" id="speak" title="Lire la dernière réponse">🔊 Écouter</button><select id="mode" aria-label="Mode"><option>Assistant</option><option>Chanson</option><option>Traduction</option><option>Apprentissage</option></select></div><button class="send" id="send">Envoyer ➤</button></div></div><p class="hint">DOUMBIA AI peut faire des erreurs. Vérifiez les informations importantes.</p></div>
+</section></main></div>
+<script>
+const $=s=>document.querySelector(s), chat=$("#chat"), input=$("#message");
+let sessions=JSON.parse(localStorage.getItem("doumbia_sessions")||"[]"), current=[];
+function save(){localStorage.setItem("doumbia_sessions",JSON.stringify(sessions.slice(-30)));renderHistory()}
+function renderHistory(){const h=$("#history");h.innerHTML="";sessions.slice().reverse().forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.title||"Conversation";b.onclick=()=>{current=s.messages.slice();draw()};h.append(b)})}
+function add(role,text){const d=document.createElement("div");d.className="msg "+(role==="user"?"user":"bot");d.textContent=text;chat.append(d);chat.scrollTop=chat.scrollHeight}
+function draw(){chat.innerHTML="";current.forEach(m=>add(m.role,m.text));$("#hero").style.display=current.length?"none":"";$("#tiles").style.display=current.length?"none":"grid"}
+function newChat(){if(current.length){sessions.push({title:current.find(m=>m.role==="user")?.text.slice(0,42)||"Conversation",messages:current});save()}current=[];draw();input.value=""}
+async function send(text){text=(text??input.value).trim();if(!text)return;$("#hero").style.display="none";$("#tiles").style.display="none";input.value="";current.push({role:"user",text});add("user",text);$("#state").textContent="DOUMBIA AI réfléchit…";$("#send").disabled=true;
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,language:$("#language").value,mode:$("#mode").value})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erreur serveur");current.push({role:"bot",text:data.answer});add("bot",data.answer);sessions.push({title:current.find(m=>m.role==="user")?.text.slice(0,42)||"Conversation",messages:current});save();$("#state").textContent="Prêt à vous aider"}catch(e){add("bot","⚠ "+e.message);$("#state").textContent="Connexion à vérifier"}finally{$("#send").disabled=false}}
+$("#send").onclick=()=>send();input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});$("#newChat").onclick=newChat;
+document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;input.focus()});
+$("#voice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add("bot","La dictée vocale n'est pas prise en charge par ce navigateur.");return}const rec=new SR();rec.lang={"Français":"fr-FR","English":"en-US","Bambara":"fr-FR","Wolof":"fr-FR"}[$("#language").value]||"fr-FR";rec.onresult=e=>input.value=e.results[0][0].transcript;rec.start()};
+$("#speak").onclick=()=>{const last=[...current].reverse().find(m=>m.role==="bot");if(last&&"speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(last.text))}};
+renderHistory();
+</script></body></html>
