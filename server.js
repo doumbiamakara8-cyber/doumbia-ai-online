@@ -35,7 +35,12 @@ app.post("/api/chat", async (req, res) => {
     const result = await ai.models.generateContent({
       model,
       contents: prompt,
-      config: { systemInstruction, temperature: 0.8, maxOutputTokens: 2048 }
+      config: {
+  systemInstruction,
+  temperature: 0.8,
+  maxOutputTokens: 2048,
+  tools: [{ googleSearch: {} }]
+}
     });
     res.json({ answer: result.text || "Je n'ai pas pu générer de réponse." });
   } catch (error) {
